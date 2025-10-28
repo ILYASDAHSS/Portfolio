@@ -1,0 +1,80 @@
+.about-section {
+  padding: 80px 10%;
+  background: #1a1a1a;
+  color: cornsilk;
+}
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-image img {
+  width: 300px;
+  border-radius: 20px;
+  border: 3px solid #800080;
+  box-shadow: 0 8px 25px rgba(199, 21, 133, 0.5);
+  transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-title {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  color: cornsilk;
+  letter-spacing: 1px;
+}
+
+.about-content p {
+  font-size: 1.1em;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #d8bfd8;
+}
+
+.about-skills h2,
+.about-fun-facts h2 {
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  color: #ff6b6b;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills-list span {
+  background: linear-gradient(90deg, darkmagenta, mediumvioletred);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+}
+
+.about-fun-facts ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.about-fun-facts li {
+  margin-bottom: 10px;
+  font-size: 1em;
+  color: #d8bfd8;
+}
+.about-fun-facts li::before {
+  content: "• ";
+  color: #ff6b6b;
+}
