@@ -1,49 +1,86 @@
-import "./Navbar.css";
+import { useState } from "react";
 import { Link } from "react-scroll";
+import "./Navbar.css";
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header>
       <h1 className="logo">ILYAS</h1>
 
-      <nav>
-        <ul className="nav-links">
-          <li>
-            <Link to="home" smooth={true} duration={500} offset={-70}>
-              Home
-            </Link>
-          </li>
+      
+      <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <li>
+          <Link
+            to="home"
+            smooth={true}
+            duration={500}
+            offset={-70}
+            onClick={closeMenu}
+          >
+            Home
+          </Link>
+        </li>
 
-          <li>
-            <Link to="projects" smooth={true} duration={500} offset={-70}>
-              Projects
-            </Link>
-          </li>
+        <li>
+          <Link
+            to="projects"
+            smooth={true}
+            duration={500}
+            offset={-70}
+            onClick={closeMenu}
+          >
+            Projects
+          </Link>
+        </li>
 
-          <li>
-            <Link to="services" smooth={true} duration={500} offset={-70}>
-              Services
-            </Link>
-          </li>
+        <li>
+          <Link
+            to="services"
+            smooth={true}
+            duration={500}
+            offset={-70}
+            onClick={closeMenu}
+          >
+            Services
+          </Link>
+        </li>
 
-          <li>
-            <Link to="about" smooth={true} duration={500} offset={-70}>
-              About Me
-            </Link>
-          </li>
-        </ul>
-      </nav>
+        <li>
+          <Link
+            to="about"
+            smooth={true}
+            duration={500}
+            offset={-70}
+            onClick={closeMenu}
+          >
+            About Me
+          </Link>
+        </li>
 
-      {/* Contact button */}
-      <div>
         <a
           href="https://mail.google.com/mail/?view=cm&to=dahssilyas@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
           className="contact-btn"
+          onClick={closeMenu}
         >
           Contact Me
         </a>
+      </nav>
+
+      {/* Hamburger menu */}
+      <div
+        className={`hamburger ${menuOpen ? "active" : ""}`}
+        onClick={toggleMenu}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
     </header>
   );
