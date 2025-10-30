@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #1a001a, #4a003d, #000000);
   color: cornsilk;
 }
@@ -15,7 +15,6 @@ body {
   gap: 40px;
   transition: all 0.3s ease;
 }
-
 
 .main-content {
   flex: 1;
@@ -36,7 +35,6 @@ body {
   line-height: 1.6;
   margin-bottom: 20px;
 }
-
 
 .download-btn {
   background: linear-gradient(90deg, #4a003d, #800080);
@@ -92,10 +90,15 @@ body {
 
   .main-image img {
     max-width: 80%;
-    margin-top: 25px;
+    margin-top: 50px;
+  }
+  .effect_Dowlond_alert {
+    position: relative;
+    margin-top: 15px;
+    margin-left: 100px;
+    animation: alertAnimation 3s ease;
   }
 }
-
 
 @keyframes fadeIn {
   from {
@@ -116,5 +119,33 @@ body {
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+.effect_Dowlond_alert {
+  position: absolute;
+  margin-top: 30px;
+  background: linear-gradient(135deg, #1a001a, #4a003d, #000000);
+  color: black;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 5px;
+  animation: alertAnimation 3s ease;
+}
+@keyframes alertAnimation {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
   }
 }

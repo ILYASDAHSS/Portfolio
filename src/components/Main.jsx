@@ -2,6 +2,21 @@ import React from "react";
 import Imge from "../assets/image_P.webp";
 import Resume from "../assets/CV_ILYAS_DAHSS.pdf";
 import "./main.css"
+function alert_download(e) {
+  e.preventDefault(); // Stop instant download
+
+  const p = document.querySelector(".cliked");
+  p.classList.add("effect_Dowlond_alert");
+  p.textContent = "Downloading...";
+  setTimeout(() => {
+    p.classList.remove("effect_Dowlond_alert");
+    p.textContent = "";
+    const link = document.createElement("a");
+    link.href = Resume;
+    link.download = "Ilyas_Resume.pdf";
+    link.click();
+  }, 3000); // match animation time
+}
 function Main() {
   return (
     <main className="main-section" id="home">
@@ -16,7 +31,8 @@ function Main() {
         </p>
 
         <a href={Resume} download="Ilyas_Resume.pdf">
-          <button className="download-btn">My Resume</button>
+          <button className="download-btn" onClick={alert_download}>My Resume</button>
+          <p className="cliked"></p>
         </a>
       </div>
 
