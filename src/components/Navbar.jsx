@@ -2,17 +2,33 @@ import { useState } from "react";
 import { Link } from "react-scroll";
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ language, toggleLanguage }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
 
+  const labels = {
+    en: {
+      home: "Home",
+      projects: "Projects",
+      services: "Services",
+      about: "About Me",
+      contact: "Contact Me",
+    },
+    fr: {
+      home: "Accueil",
+      projects: "Projets",
+      services: "Services",
+      about: "À propos",
+      contact: "Contactez-moi",
+    },
+  };
+
   return (
     <header>
-      <h1 className="logo">ILYAS</h1>
+      <h1 className="logo"> DAHSS ILYAS</h1>
 
-      
       <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
         <li>
           <Link
@@ -22,7 +38,7 @@ function Navbar() {
             offset={-70}
             onClick={closeMenu}
           >
-            Home
+            {labels[language].home}
           </Link>
         </li>
 
@@ -34,7 +50,7 @@ function Navbar() {
             offset={-70}
             onClick={closeMenu}
           >
-            Projects
+            {labels[language].projects}
           </Link>
         </li>
 
@@ -46,7 +62,7 @@ function Navbar() {
             offset={-70}
             onClick={closeMenu}
           >
-            Services
+            {labels[language].services}
           </Link>
         </li>
 
@@ -58,7 +74,7 @@ function Navbar() {
             offset={-70}
             onClick={closeMenu}
           >
-            About Me
+            {labels[language].about}
           </Link>
         </li>
 
@@ -69,11 +85,14 @@ function Navbar() {
           className="contact-btn"
           onClick={closeMenu}
         >
-          Contact Me
+          {labels[language].contact}
         </a>
+
+        <button className="lang-toggle" onClick={toggleLanguage} type="button">
+          {language === "en" ? "FR" : "EN"}
+        </button>
       </nav>
 
-      {/* Hamburger menu */}
       <div
         className={`hamburger ${menuOpen ? "active" : ""}`}
         onClick={toggleMenu}
