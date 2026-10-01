@@ -1,5 +1,5 @@
 import React from "react";
-import Imge from "../assets/image_P.webp";
+import Imge from "../assets/photo.png";
 import Resume from "../assets/CV_ILYAS_DAHSS.pdf";
 import "./main.css";
 

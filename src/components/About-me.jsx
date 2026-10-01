@@ -1,6 +1,6 @@
 import React from "react";
 import "./about-me.css";
-import ProfilePic from "../assets/image_P.webp";
+import ProfilePic from "../assets/photo.png";
 
 function AboutMe({ language }) {
   const isFrench = language === "fr";
